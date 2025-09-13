@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bb-demo
+  namespace: day1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      bb: web
+  template:
+    metadata:
+      labels:
+        bb: web
+    spec:
+      containers:
+        - name: essa-name123
+          image: essa_db   # dopasuj nazwę obrazu do tego, co zbudowałeś w Minikube
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080       # port z Dockerfile
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: Development
+            - name: ConnectionStrings__defaultConnection
+              value: "Host=postgres;Port=5432;Database=postgres;Username=postgres;Password=mysecretpassword"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bb-entrypoint
+  namespace: day1
+spec:
+  type: NodePort
+  selector:
+    bb: web
+  ports:
+    - port: 8080                   # port, który service będzie expose
+      targetPort: 8080             # port kontenera
+      nodePort: 30001 

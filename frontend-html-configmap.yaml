@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-html
+  namespace: day1
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Frontend Demo</title>
+    </head>
+    <body>
+      <h1>Frontend Demo</h1>
+      <button onclick="callBackend()">Call Backend</button>
+      <button onclick="callCustom()">Call Custom</button>
+      <p id="result"></p>
+
+      <script>
+        async function callBackend() {
+          const res = await fetch('/api');
+          const text = await res.text();
+          document.getElementById('result').innerText = text;
+        }
+
+        async function callCustom() {
+          const res = await fetch('/custom');
+          const text = await res.text();
+          document.getElementById('result').innerText = text;
+        }
+      </script>
+    </body>
+    </html>

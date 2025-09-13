@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: curl-client
+  namespace: day1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: curl
+  template:
+    metadata:
+      labels:
+        app: curl
+    spec:
+      containers:
+        - name: curl-container
+          image: curlimages/curl:8.3.0
+          command: ["sh", "-c"]
+          args:
+            - |
+              while true; do
+                echo "Calling bb-entrypoint..."
+                curl http://bb-entrypoint:8080/swagger/v1/swagger.json
+                sleep 10
+              done
