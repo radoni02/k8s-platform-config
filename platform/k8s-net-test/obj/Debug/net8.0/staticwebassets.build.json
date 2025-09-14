@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "4cqyX+ItddH3nWBUq92KwfqHmU9sDIfrycJWcUeO/Cw=",
+  "Source": "k8s-net-test",
+  "BasePath": "_content/k8s-net-test",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

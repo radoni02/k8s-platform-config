@@ -1,0 +1,6 @@
+@k8s_net_test_HostAddress = http://localhost:5031
+
+GET {{k8s_net_test_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

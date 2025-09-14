@@ -1,0 +1,57 @@
+version: '3.4'
+
+services:
+  essa123a.api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__defaultConnection=Host=k8s.Db;Port=5432;Database=postgres;Username=postgres;Password=mysecretpassword
+    depends_on:
+      - k8s.Db
+    networks:
+      - k8s-network
+
+  k8s.Db:
+    image: postgres:latest
+    container_name: k8s-compose-container
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - 5460:5432
+    networks:
+      - k8s-network
+  
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - /mnt/c/storage/projekty_git/k8s-platform-config/platform/k8s-net-test/prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - k8s-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3009:3000" 
+    networks:
+      - k8s-network
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+
+volumes:
+  postgres_data:
+
+networks:
+  k8s-network:
